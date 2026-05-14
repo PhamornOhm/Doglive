@@ -1,0 +1,13 @@
+version: '3'
+services:
+  srs:
+    image: ossrs/srs:5
+    container_name: pawlive-srs
+    restart: unless-stopped
+    ports:
+      - "1935:1935"   # RTMP (OBS จะส่ง stream มาที่นี่)
+      - "8080:8080"   # HTTP (HLS video สำหรับผู้ชม)
+      - "1985:1985"   # HTTP API
+    volumes:
+      - ./srs.conf:/usr/local/srs/conf/srs.conf
+      - ./srs_web:/usr/local/srs/objs/nginx/html
